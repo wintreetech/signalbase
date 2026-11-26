@@ -2,7 +2,7 @@
 
 ## Free Render demo
 
-Use the same Render Hobby workspace and GitHub repository. In the Render Dashboard, choose **New → Blueprint**, select the `main` branch and set the Blueprint Path to `render.free.yaml`. Review the plan for `signalbase-demo`, `signalbase-demo-queue`, and `signalbase-demo-postgres`, all on **Free**. Deploy the Blueprint and open the URL shown for `signalbase-demo`. Its `/api/v1/health` endpoint checks API and database readiness.
+Use the same Render Hobby workspace and GitHub repository. In the Render Dashboard, choose **New → Blueprint**, select the `main` branch, and use the default Blueprint Path `render.yaml`. Review the plan for `signalbase-demo`, `signalbase-demo-queue`, and `signalbase-demo-postgres`, all on **Free**. Deploy the Blueprint and open the URL shown for `signalbase-demo`. Its `/api/v1/health` endpoint checks API and database readiness.
 
 The web service runs Next.js, FastAPI, and Celery on one instance. You can sign up, follow the tour, create projects, share a Team invitation link, run a website audit, and use workspace credits. Payments, paid collection, and scheduled monitoring start disabled. Render spins down the service after 15 minutes without incoming traffic, which also pauses the job worker. Free PostgreSQL expires after 30 days. Free Render blocks the SMTP port used by Signalbase, so share the Team invitation link directly. [Render free-tier limits](https://render.com/docs/free)
 
@@ -10,10 +10,10 @@ To use `/admin` during the demo, add `SIGNALBASE_ADMIN_EMAIL` and `SIGNALBASE_AD
 
 ## Deploy to Render
 
-The root [Render Blueprint](../render.yaml) creates a public Next.js web service, a private FastAPI service, a Celery worker, one Celery Beat scheduler, and private PostgreSQL and Key Value instances. The initial region is Singapore. The API applies Alembic migrations before starting, and the web service checks API and database readiness at `/api/v1/health`.
+The [paid Render Blueprint](../render.paid.yaml) creates a public Next.js web service, a private FastAPI service, a Celery worker, one Celery Beat scheduler, and private PostgreSQL and Key Value instances. The initial region is Singapore. The API applies Alembic migrations before starting, and the web service checks API and database readiness at `/api/v1/health`.
 
 1. Push this repository to a private Git repository accessible to Render. Keep local `.env` files out of Git.
-2. Open the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint**, then select the repository and branch containing `render.yaml`.
+2. Open the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint**, and select the repository and branch. Set the Blueprint Path to `render.paid.yaml`.
 3. Set `FRONTEND_URL` to the public HTTPS origin you will use, with no path or trailing slash. For the default Render subdomain, use the URL assigned to `signalbase-web`. If the service gets a different subdomain than you expected, correct `FRONTEND_URL` on `signalbase-api` and sync the Blueprint again to update the dependent services. For a custom domain, add it to `signalbase-web` and set `FRONTEND_URL` to the custom origin.
 4. Review the resources and estimated cost, then select **Deploy Blueprint**. Render generates the auth secret and injects the internal database and queue connection strings.
 5. Open the public URL and confirm `/api/v1/health` returns `"status": "ready"`. Sign up, complete the walkthrough, create a project, run a website audit, and create a Team invite. If the audit stays queued, check the logs for `signalbase-worker` and `signalbase-scheduler`.

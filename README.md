@@ -24,9 +24,9 @@ Open `/tour` for a public walkthrough. New accounts see the full product walkthr
 
 ## Deploy to Render
 
-For a short trial, deploy the [free Render demo](docs/DEPLOYMENT.md#free-render-demo) using `render.free.yaml`.
+For a short trial, deploy the [free Render demo](docs/DEPLOYMENT.md#free-render-demo) using the default `render.yaml`.
 
-Connect the repository to a Render Blueprint using the root `render.yaml`. Follow the [Render deployment guide](docs/DEPLOYMENT.md#deploy-to-render) for the public URL, operator setup, and launch checks.
+For dedicated production services, follow the [paid Render deployment guide](docs/DEPLOYMENT.md#deploy-to-render) and select `render.paid.yaml` as the Blueprint Path.
 
 ## Independent development
 
