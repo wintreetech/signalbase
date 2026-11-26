@@ -1,0 +1,35 @@
+FROM node:24-bookworm-slim AS frontend
+WORKDIR /srv/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+ARG NEXT_PUBLIC_APP_URL
+ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL \
+    NEXT_PUBLIC_API_BASE_URL=/api/v1 \
+    SIGNALBASE_API_HOSTPORT=127.0.0.1:8000 \
+    NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
+
+FROM python:3.12-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=192 \
+    PORT=10000 HOSTNAME=0.0.0.0
+WORKDIR /srv/backend
+COPY backend/requirements.lock.txt ./
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libstdc++6 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install -r requirements.lock.txt \
+    && useradd --create-home --shell /usr/sbin/nologin app
+COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
+COPY --from=frontend --chown=app:app /srv/frontend/.next/standalone /srv/frontend/
+COPY --from=frontend /srv/frontend/.next/static /srv/frontend/.next/static/
+COPY --from=frontend /srv/frontend/public /srv/frontend/public/
+COPY backend/app app
+COPY backend/migrations migrations
+COPY backend/scripts scripts
+COPY backend/alembic.ini .
+COPY infrastructure/start-render-demo.sh /usr/local/bin/start-render-demo
+USER app
+EXPOSE 10000
+CMD ["bash", "/usr/local/bin/start-render-demo"]

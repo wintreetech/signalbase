@@ -1,5 +1,13 @@
 # Deployment
 
+## Free Render demo
+
+Use the same Render Hobby workspace and GitHub repository. In the Render Dashboard, choose **New → Blueprint**, select the `main` branch and set the Blueprint Path to `render.free.yaml`. Review the plan for `signalbase-demo`, `signalbase-demo-queue`, and `signalbase-demo-postgres`, all on **Free**. Deploy the Blueprint and open the URL shown for `signalbase-demo`. Its `/api/v1/health` endpoint checks API and database readiness.
+
+The web service runs Next.js, FastAPI, and Celery on one instance. You can sign up, follow the tour, create projects, share a Team invitation link, run a website audit, and use workspace credits. Payments, paid collection, and scheduled monitoring start disabled. Render spins down the service after 15 minutes without incoming traffic, which also pauses the job worker. Free PostgreSQL expires after 30 days. Free Render blocks the SMTP port used by Signalbase, so share the Team invitation link directly. [Render free-tier limits](https://render.com/docs/free)
+
+To use `/admin` during the demo, add `SIGNALBASE_ADMIN_EMAIL` and `SIGNALBASE_ADMIN_PASSWORD` as secret environment variables on `signalbase-demo`, then deploy the change. Use a password of at least 12 characters. The service creates the operator account during startup. If you already signed up, use that account's current password to promote it. After successful sign-in, remove both bootstrap variables from the Render service. The operator account stays in PostgreSQL.
+
 ## Deploy to Render
 
 The root [Render Blueprint](../render.yaml) creates a public Next.js web service, a private FastAPI service, a Celery worker, one Celery Beat scheduler, and private PostgreSQL and Key Value instances. The initial region is Singapore. The API applies Alembic migrations before starting, and the web service checks API and database readiness at `/api/v1/health`.
