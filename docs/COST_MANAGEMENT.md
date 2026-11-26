@@ -1,0 +1,13 @@
+# Cost management
+
+A quote captures provider, endpoint, prompt text, settings, and maximum operator-approved US dollars. Quotes expire in 30 minutes. Explicit approval creates a durable job and reserves the expected ceiling in integer microdollars. One estimate can create only one job, and matching active executions are rejected. Recent compatible stored responses may be reused without an additional provider call.
+
+A PostgreSQL coordination row serializes reservation and policy changes. Limits apply to global UTC daily and monthly budgets and optional organization and project monthly budgets. Organization and user execution allowances apply monthly. Outstanding reservations count across boundaries until reconciled. The worker rechecks permissions, prompt approval, provider availability, and spending limits before submitting.
+
+Track estimated and provider-reported costs separately. DataForSEO Standard prepayments and later settlement records may differ. Unknown outcomes are held against the ceiling. A super administrator can reconcile an uncertain or unpriced completed request using verified provider invoice evidence. An uncertain submission is never automatically retried.
+
+Paid execution, provider settings, and recurring scheduling each have environment-controlled guardrails. Operator settings can tighten those limits. Use vendor-side budgets where available because model pricing, prepayments, asynchronous billing, and third-party outages may differ from local estimates.
+
+The public checker has an independent switch and spending cap. `ENABLE_PUBLIC_FREE_CHECKER` enables a bounded crawl. `ENABLE_PUBLIC_PAID_CHECKER`, global paid execution, provider configuration, and a positive `PUBLIC_CHECKER_DAILY_API_SPEND_USD` together enable separately approved visitor samples. A visitor can request at most one ChatGPT observation per domain cooldown. Its reservation counts against both public and global budgets. Optional Turnstile verification requires both `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. [Turnstile server verification](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) · [ChatGPT scraper Live](https://docs.dataforseo.com/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced/)
+
+DataForSEO model tasks use a configurable ceiling to cover the base rate, model token rates, web search, and the Standard prepayment. Scraper tasks default to the documented normal Standard rate for one page. Other paid endpoints require an explicit ceiling. OpenAI does not directly report dollar charges through Responses, so usage records keep the estimated reservation until an operator reconciles an invoice.

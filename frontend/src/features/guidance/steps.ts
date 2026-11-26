@@ -1,0 +1,53 @@
+export type TourStep = { label: string; title: string; path: string; summary: string; tasks: string[] };
+
+export const workspaceSteps: TourStep[] = [
+  { label: "Guided setup", title: "Set up a workspace and brand", path: "/dashboard/onboarding", summary: "A workspace owns your team and credits. A brand project owns the website, prompts, observations, and reports.",
+    tasks: ["Enter your website, brand, and industry.", "Choose your audience, competitors, and AI platforms.", "Review the saved setup before creating the project."] },
+  { label: "Website audit", title: "Check what crawlers can read", path: "/dashboard/website-audit", summary: "The readiness audit inspects public pages for technical access, structured data, and content signals.",
+    tasks: ["Choose a project and run an audit.", "Open a finding to see the affected page and supporting evidence.", "Use the suggested fix to prioritize changes."] },
+  { label: "Prompts", title: "Choose the questions to measure", path: "/dashboard/prompts", summary: "Tracked prompts are the questions sent to selected AI platforms. Topics, groups, and tags keep the research organized.",
+    tasks: ["Add a prompt, import a list, or generate drafts.", "Review the audience and intent, then approve the prompts you want to track.", "Open a prompt to see stored answers and historical performance."] },
+  { label: "Fund your wallet", title: "Add the credits you need", path: "/dashboard/credits", summary: "A workspace administrator can choose a one-time top-up from $10 to $1,000. Credits appear when payment is confirmed.",
+    tasks: ["Estimate your credit needs on Pricing.", "Choose an amount and request a wallet invoice.", "Use the invoice number when contacting billing for payment instructions."] },
+  { label: "Credit activity", title: "Check available credits", path: "/dashboard/credits", summary: "Available credits can be reserved for fresh analysis. Reviewing saved results and downloading existing reports uses zero credits.",
+    tasks: ["Check that the invoice is paid and the credits appear in Available.", "Check reserved credits for runs that are still in progress.", "Use credit activity to see which projects and platforms used credits."] },
+  { label: "Run analysis", title: "Approve your first collection", path: "/dashboard/overview", summary: "A run uses approved prompts and the selected collection method. It starts only after you approve the estimate.",
+    tasks: ["Start with one approved prompt and one platform to get a small first sample.", "Choose Run analysis and review the credit estimate before confirming.", "Wait for the job to complete in Monitoring, then open the visibility dashboard."] },
+  { label: "Visibility dashboard", title: "Read the brand performance dashboard", path: "/dashboard/visibility", summary: "The metrics describe a sample of collected answers. Comparable trends use matched prompt and collection settings.",
+    tasks: ["Select the same platform, method, and date range as your first run.", "Check Detection rate to see how often your brand appeared in the sample.", "Open the original answer to see your brand, competitors, and cited sources in context."] },
+  { label: "AI platforms", title: "Compare collection methods", path: "/dashboard/platforms", summary: "Model replies and consumer-interface observations have different provenance. Each view shows its source.",
+    tasks: ["Open a platform page.", "Review the selected collection method and available evidence.", "Use the AI Responses screen to inspect the original answer behind a metric."] },
+  { label: "Competitors", title: "Find competitive gaps", path: "/dashboard/competitors", summary: "Compare your brand with tracked competitors using the same prompt set.",
+    tasks: ["Add competitors and their domains.", "Open an example where a competitor appeared and your brand didn’t.", "Use the answer as evidence when planning a content change."] },
+  { label: "Citations", title: "Follow sources back to the evidence", path: "/dashboard/citations", summary: "Source views keep provider-supplied citations separate from URLs mentioned in the answer text.",
+    tasks: ["Inspect cited domains and pages.", "Compare owned and third-party citations.", "Open the referring AI response when you need the full context."] },
+  { label: "Recommendations", title: "Turn observations into next actions", path: "/dashboard/recommendations", summary: "Recommendations use audit findings and collected answers. Each item explains its evidence and suggested change.",
+    tasks: ["Review the highest-priority findings first.", "Open Content opportunities for content and competitive gaps.", "Set a status as work moves from open to completed."] },
+  { label: "Monitoring", title: "Control future runs", path: "/dashboard/monitoring", summary: "Monitoring shows job history. When scheduling is available, recurring runs require enough wallet credits and your approval.",
+    tasks: ["Inspect completed and failed jobs.", "Review the per-run credit requirement before enabling a schedule.", "Pause a schedule when you want to stop future runs."] },
+  { label: "Reports", title: "Export and share the evidence", path: "/dashboard/reports", summary: "A report records the filtered observations and findings available when it’s created.",
+    tasks: ["Set the filters and create a report.", "Download a PDF, Excel, or CSV copy.", "Workspace admins can create and revoke expiring links."] },
+  { label: "Team and settings", title: "Manage workspace access and preferences", path: "/dashboard/settings", summary: "Your account settings control display preferences and active sessions. Team settings control who can access each project.",
+    tasks: ["Choose your currency, theme, and preferred language.", "Invite teammates from Team and assign project access.", "Use workspace notifications to find completed work and billing updates."] },
+];
+
+export const adminSteps: TourStep[] = [
+  { label: "Finance", title: "Read the financial overview", path: "/admin/finance", summary: "The overview shows wallet invoices, confirmed receipts, and supplier spending.",
+    tasks: ["Compare amounts in the reporting currency.", "Reconcile receipts against external settlement records.", "Review estimated and confirmed supplier costs separately."] },
+  { label: "Wallet rate", title: "Set how many credits a dollar buys", path: "/admin/credits", summary: "The USD rate determines how many credits are quoted for each wallet top-up. An issued invoice keeps its original credit total.",
+    tasks: ["Set credits per USD.", "Review the quote on public Pricing after saving.", "Compare the selling rate with the credit weights and provider expenses."] },
+  { label: "Currencies", title: "Check display conversion rates", path: "/admin/currencies", summary: "Wallet invoices are issued in USD. Display estimates use cached exchange rates or an operator override.",
+    tasks: ["Review the source and timestamp for conversions.", "Set or remove a manual override as needed."] },
+  { label: "Invoices", title: "Confirm a manual payment", path: "/admin/invoices", summary: "Confirm an invoice after you have verified the payment. The quoted credits are added to the workspace wallet.",
+    tasks: ["Check the settlement in your external records.", "Record the exact amount, receipt date, and unique reference.", "Review the resulting wallet activity."] },
+  { label: "Credits", title: "Manage customer wallets", path: "/admin/credits", summary: "Find a workspace by name, ID, or member email. You can add credits or remove available credits with an audit reference.",
+    tasks: ["Select the workspace and review available, reserved, and spent credits.", "Enter an adjustment and a unique reference.", "Check the activity log to confirm the balance change."] },
+  { label: "Credit weights", title: "Set what each action costs in credits", path: "/admin/credits", summary: "Credit weights determine how many credits the app quotes for new runs.",
+    tasks: ["Review the weight for each platform and collection method.", "Check the pricing calculator after changing the weights."] },
+  { label: "Payments", title: "Control automatic checkout", path: "/admin/payments", summary: "Automatic checkout requires a configured merchant, an enabled backend switch, and your separate administrator confirmation.",
+    tasks: ["Check merchant readiness with the backend configuration.", "Use the test environment before enabling live checkout.", "Verify individual payment attempts or disable checkout from this page."] },
+  { label: "Service health", title: "Check integrations and service health", path: "/admin/health", summary: "Health, job, and integration pages help you find operational problems.",
+    tasks: ["Check PostgreSQL, Redis, and worker status.", "Review uncertain provider requests and queued jobs.", "Use audit logs to review important account and billing changes."] },
+];
+
+export const publicSteps = workspaceSteps;

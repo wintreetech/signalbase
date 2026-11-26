@@ -1,0 +1,9 @@
+export type Rate = { rate: string; source: string; observed_at: string | null; stale: boolean };
+export type Price = { amount_minor: number; currency: string; minor_digits: number; exchange: Rate | null; indicative: boolean; regional: boolean };
+export type Cycle = "monthly" | "annual";
+export type TopUpOffer = { credits_per_usd: number; min_usd: number; max_usd: number };
+export type Pricing = { currency: string; exchange: Rate | null; settlement_currencies: string[]; top_up: TopUpOffer };
+export type Wallet = { available: number; reserved: number; period_used: number; low_balance: boolean; next_renewal: string | null };
+export type Invoice = { id: string; number: string; status: string; currency: string; amount_minor: number; created_at: string; paid_at: string | null; description: string; credit_amount: number | null };
+export type Subscription = { id: string; status: string; plan: string; version: number; cycle: Cycle; credits: number; starts_at: string | null; ends_at: string | null; cancel_at_end: boolean; price: Price };
+export type Billing = { wallet: Wallet; active: Subscription | null; plan_name: string; history: Subscription[]; invoices: Invoice[]; checkout_available: boolean; checkout_currencies: string[]; settlement_currencies: string[]; top_up: TopUpOffer };
